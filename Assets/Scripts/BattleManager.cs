@@ -30,20 +30,14 @@ public class BattleManager : MonoBehaviour
             if (player.currentHp <= 0 || currentEnemy.currentHp <= 0)
                 break;  
             //накопление шкалы
-            player.playerTurn += player.speed * Time.deltaTime;
-            currentEnemy.enemyTurn += currentEnemy.speed * Time.deltaTime;
+            bool playerReady = TurnGauge.TryAdvance(ref player.playerTurn, player.speed, Time.deltaTime);
+            bool enemyReady = TurnGauge.TryAdvance(ref currentEnemy.enemyTurn, currentEnemy.speed, Time.deltaTime);
 
-
-            if (player.playerTurn >= 100f)
-            {
-                player.playerTurn = 0f;
+            if (playerReady)
                 player.OnAttackEnemy(currentEnemy);
-            }
-            if (currentEnemy.enemyTurn >= 100f)
-            {
-                currentEnemy.enemyTurn = 0f;
+
+            if (enemyReady)
                 currentEnemy.OnAttackPlayer(player);
-            }
 
             yield return null;
         }

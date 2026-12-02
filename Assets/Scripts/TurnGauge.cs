@@ -2,6 +2,7 @@ internal static class TurnGauge
 {
     private const float ReadyThreshold = 100f;
 
+    // A turn consumes the whole gauge, including any overshoot in the current frame.
     internal static bool TryAdvance(ref float progress, float speed, float deltaTime)
     {
         if (float.IsNaN(progress) || float.IsInfinity(progress) || progress < 0f)
