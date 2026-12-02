@@ -4,9 +4,15 @@ internal static class TurnGauge
 
     internal static bool TryAdvance(ref float progress, float speed, float deltaTime)
     {
-        progress += speed * deltaTime;
-        if (progress < ReadyThreshold)
+        if (speed == 0f || deltaTime == 0f)
             return false;
+
+        double nextProgress = progress + (double)speed * deltaTime;
+        if (nextProgress < ReadyThreshold)
+        {
+            progress = (float)nextProgress;
+            return false;
+        }
 
         progress = 0f;
         return true;
