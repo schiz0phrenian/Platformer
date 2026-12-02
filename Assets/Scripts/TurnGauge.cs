@@ -4,11 +4,15 @@ internal static class TurnGauge
 
     internal static bool TryAdvance(ref float progress, float speed, float deltaTime)
     {
-        if (speed == 0f || deltaTime == 0f)
+        if (float.IsNaN(progress) || float.IsInfinity(progress) || progress < 0f)
+            progress = 0f;
+
+        if (float.IsNaN(speed) || float.IsInfinity(speed) || speed <= 0f ||
+            float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime <= 0f)
             return false;
 
         double nextProgress = progress + (double)speed * deltaTime;
-        if (nextProgress < ReadyThreshold)
+        if ((float)nextProgress < ReadyThreshold)
         {
             progress = (float)nextProgress;
             return false;
